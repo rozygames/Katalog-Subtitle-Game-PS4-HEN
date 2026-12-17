@@ -1296,7 +1296,8 @@ const games = [
     ["Wobbly Life", "Wobbly Life.jpg"],
     ["The Legend of Zelda Breath of the Wild", "The Legend of Zelda Breath of the Wild.jpg"],
     ["Yakuza Kiwami 3 and Dark Ties Deluxe Edition", "Yakuza Kiwami 3 and Dark Ties Deluxe Edition.jpg"],
-    ["Yakuza Like A Dragon", "Yakuza Like A Dragon.jpg"]
+    ["Yakuza Like A Dragon", "Yakuza Like A Dragon.jpg"],
+    ["Call of Duty Modern Warfare 3", "https://raw.githubusercontent.com/rozygames/rozy-games/main/covers/call-of-duty-modern-warfare-iii.jpg"]
 ];
 
 const gamesContainer = document.getElementById("games");
@@ -1315,7 +1316,7 @@ function renderGames() {
         card.className = "card";
         card.innerHTML = `
             <div class="cover-wrap">
-                <img class="cover" src="covers/${encodeURIComponent(fileGambar).replace(/%2F/g, '/')}" alt="${namaGame}" onerror="this.onerror=null; this.src='https://placehold.co/400x600/222222/ffffff?text=Cover+Belum+Ada';">
+                <img class="cover" src="${fileGambar.startsWith('http') ? fileGambar : 'covers/' + encodeURIComponent(fileGambar).replace(/%2F/g, '/')}" alt="${namaGame}" onerror="this.onerror=null; this.src='https://placehold.co/400x600/222222/ffffff?text=Cover+Belum+Ada';">
                 <span class="badge">SUBTITLE INDONESIA</span>
             </div>
             <div class="card-content">
